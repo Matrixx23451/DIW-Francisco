@@ -1,0 +1,104 @@
+@use 'variables' as *;
+
+.vehicle-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+
+  &__media {
+    position: relative;
+    background-color: $color-cream;
+    border-bottom: 1px solid $color-chrome;
+  }
+
+  &__image {
+    width: 100%;
+    aspect-ratio: 400 / 210;
+    object-fit: cover;
+  }
+
+  &__dorsal {
+    position: absolute;
+    bottom: $space-2;
+    right: $space-2;
+    padding: 0.2rem 0.55rem;
+    border-radius: $radius-sm;
+    background-color: $color-british-green;
+    color: $color-cream;
+    font-size: $text-xs;
+    font-weight: 700;
+    border: 1px solid $color-leather-light;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: $space-3;
+    padding: $space-4;
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-2;
+  }
+
+  &__year {
+    font-size: $text-sm;
+    font-weight: 700;
+    color: $color-burgundy;
+  }
+
+  &__title {
+    margin-bottom: 0;
+    font-size: $text-xl;
+    color: $color-british-green;
+  }
+
+  &__summary {
+    margin-bottom: 0;
+    font-size: $text-sm;
+    color: $color-text-muted;
+  }
+
+  &__specs {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-2;
+    margin: 0;
+    padding: $space-3;
+    background-color: $color-cream;
+    border-radius: $radius-sm;
+    border: 1px solid $color-chrome;
+  }
+
+  &__spec {
+    display: flex;
+    justify-content: space-between;
+    gap: $space-2;
+    font-size: $text-xs;
+  }
+
+  &__spec-label {
+    font-weight: 600;
+    color: $color-text-muted;
+  }
+
+  &__spec-value {
+    margin: 0;
+    text-align: right;
+    color: $color-ink;
+    font-weight: 500;
+  }
+
+  &__actions {
+    margin-top: auto;
+    padding-top: $space-2;
+  }
+
+  &__btn {
+    width: 100%;
+  }
+}

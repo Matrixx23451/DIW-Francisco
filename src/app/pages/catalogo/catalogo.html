@@ -1,0 +1,156 @@
+<section class="u-section u-container" aria-labelledby="catalogo-heading">
+  <header class="section-header">
+    <span class="section-header__eyebrow">Parque cerrado · Lista oficial de inscritos</span>
+    <h1 id="catalogo-heading" class="section-header__title">Catálogo de Vehículos Clásicos</h1>
+    <p class="section-header__lead">
+      Filtra por marca, modelo o categoría histórica y consulta la ficha técnica e historial
+      deportivo de cada automóvil participante.
+    </p>
+  </header>
+
+  <section class="catalog-controls card" aria-label="Filtros del catálogo">
+    <div class="catalog-controls__top">
+      <div class="form-field catalog-controls__search">
+        <label class="form-field__label" for="filtro-busqueda">Buscar por marca, modelo o piloto</label>
+        <input
+          id="filtro-busqueda"
+          type="search"
+          class="form-field__input"
+          placeholder="Ej. Jaguar, Porsche, 356..."
+          [value]="busqueda()"
+          (input)="actualizarBusqueda($any($event.target).value)"
+        />
+      </div>
+
+      <div class="form-field catalog-controls__sort">
+        <label class="form-field__label" for="filtro-orden">Ordenar por</label>
+        <select
+          id="filtro-orden"
+          class="form-field__select"
+          [value]="ordenActivo()"
+          (change)="actualizarOrden($any($event.target).value)"
+        >
+          <option value="dorsal">Dorsal oficial</option>
+          <option value="anio-asc">Año (más antiguo)</option>
+          <option value="anio-desc">Año (más reciente)</option>
+          <option value="potencia-desc">Potencia (mayor CV)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="catalog-controls__categories" role="group" aria-label="Filtrar por categoría">
+      @for (cat of categorias; track cat) {
+        <button
+          type="button"
+          class="catalog-controls__chip"
+          [class.catalog-controls__chip--active]="categoriaActiva() === cat"
+          [attr.aria-pressed]="categoriaActiva() === cat"
+          (click)="seleccionarCategoria(cat)"
+        >
+          {{ cat }}
+        </button>
+      }
+    </div>
+
+    <div class="catalog-controls__status" aria-live="polite">
+      <span class="u-mono">
+        Mostrando <strong>{{ totalResultados() }}</strong>
+        {{ totalResultados() === 1 ? 'vehículo' : 'vehículos' }}
+      </span>
+      @if (busqueda() || categoriaActiva() !== 'Todas' || ordenActivo() !== 'dorsal') {
+        <button type="button" class="btn btn--outline btn--sm" (click)="limpiarFiltros()">
+          Restablecer filtros
+        </button>
+      }
+    </div>
+  </section>
+
+  @if (cargando()) {
+    <p class="alert" role="status">Cargando parque de vehículos...</p>
+  } @else if (error()) {
+    <div class="alert alert--error" role="alert">
+      <h2 class="alert__title">Error de carga</h2>
+      <p class="alert__body">{{ error() }}</p>
+    </div>
+  } @else if (totalResultados() === 0) {
+    <div class="alert alert--warning" role="status">
+      <h2 class="alert__title">Sin coincidencias</h2>
+      <p class="alert__body">
+        No hay vehículos que coincidan con los criterios actuales. Prueba a restablecer los filtros.
+      </p>
+    </div>
+  } @else {
+    <div class="catalog-grid">
+      @for (vehiculo of vehiculosFiltrados(); track vehiculo.id) {
+        <app-vehiculo-card [vehiculo]="vehiculo" (verFicha)="abrirFicha($event)" />
+      }
+    </div>
+  }
+</section>
+
+@if (vehiculoSeleccionado(); as v) {
+  <div
+    class="vehicle-modal"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-labelledby]="'modal-title-' + v.id"
+  >
+    <div class="vehicle-modal__backdrop" (click)="cerrarFicha()"></div>
+    <article class="vehicle-modal__panel card">
+      <header class="vehicle-modal__header">
+        <div>
+          <span class="badge badge--green">{{ v.categoria }}</span>
+          <h2 [id]="'modal-title-' + v.id" class="vehicle-modal__title">
+            #{{ v.dorsal }} · {{ v.marca }} {{ v.modelo }} ({{ v.anio }})
+          </h2>
+        </div>
+        <button
+          type="button"
+          class="btn btn--outline btn--sm"
+          aria-label="Cerrar ficha técnica"
+          (click)="cerrarFicha()"
+        >
+          Cerrar ✕
+        </button>
+      </header>
+
+      <div class="vehicle-modal__body">
+        <img
+          class="vehicle-modal__image"
+          [src]="v.imagen"
+          [alt]="v.marca + ' ' + v.modelo + ' de ' + v.anio"
+          width="400"
+          height="210"
+        />
+
+        <p class="vehicle-modal__summary">{{ v.resumen }}</p>
+
+        <dl class="vehicle-modal__specs">
+          <div class="vehicle-modal__spec">
+            <dt>Potencia</dt>
+            <dd class="u-mono">{{ v.potenciaCv }} CV</dd>
+          </div>
+          <div class="vehicle-modal__spec">
+            <dt>Cilindrada</dt>
+            <dd>{{ v.cilindrada }}</dd>
+          </div>
+          <div class="vehicle-modal__spec">
+            <dt>País de origen</dt>
+            <dd>{{ v.pais }}</dd>
+          </div>
+          <div class="vehicle-modal__spec">
+            <dt>Tripulación</dt>
+            <dd>{{ v.piloto }} &amp; {{ v.copiloto }}</dd>
+          </div>
+        </dl>
+
+        <h3 class="vehicle-modal__subtitle">Historial deportivo</h3>
+        <ul class="vehicle-modal__history">
+          @for (hito of v.historialDeportivo; track hito) {
+            <li>{{ hito }}</li>
+          }
+        </ul>
+      </div>
+    </article>
+  </div>
+}

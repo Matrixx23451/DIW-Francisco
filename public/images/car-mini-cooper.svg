@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 210" role="img" aria-label="Ilustración técnica de Mini Cooper S 1275 MkI 1965">
+  <defs>
+    <pattern id="bp" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#D4D8DD" stroke-width="0.6" opacity="0.65"/>
+    </pattern>
+  </defs>
+  <rect width="400" height="210" fill="#F7F4EE"/>
+  <rect width="400" height="210" fill="url(#bp)"/>
+  <line x1="24" y1="168" x2="376" y2="168" stroke="#143628" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <!-- Chassis -->
+  <path d="M 75 148 L 80 116 L 122 112 L 138 82 L 265 82 L 288 112 L 325 118 L 328 148 Z" fill="#143628" stroke="#1C1E21" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Window / Cabin highlight -->
+  <path d="M 148 112 L 175 91 L 245 91 L 278 112 Z" fill="#F7F4EE" fill-opacity="0.72" stroke="#1C1E21" stroke-width="1.5"/>
+  <!-- Chrome bumper & trim -->
+  <line x1="50" y1="146" x2="358" y2="146" stroke="#D4D8DD" stroke-width="3" stroke-linecap="round"/>
+  <!-- Dorsal roundel -->
+  <circle cx="205" cy="130" r="14" fill="#F7F4EE" stroke="#1C1E21" stroke-width="1.5"/>
+  <text x="205" y="134" text-anchor="middle" font-family="monospace" font-size="11" font-weight="bold" fill="#1C1E21">12</text>
+  <!-- Wheels -->
+  <g>
+    <circle cx="110" cy="150" r="20" fill="#1C1E21" stroke="#D4D8DD" stroke-width="2.5"/>
+    <circle cx="110" cy="150" r="10" fill="#D4D8DD" stroke="#1C1E21" stroke-width="1.5"/>
+    <circle cx="110" cy="150" r="3.5" fill="#F7F4EE"/>
+    <circle cx="295" cy="150" r="20" fill="#1C1E21" stroke="#D4D8DD" stroke-width="2.5"/>
+    <circle cx="295" cy="150" r="10" fill="#D4D8DD" stroke="#1C1E21" stroke-width="1.5"/>
+    <circle cx="295" cy="150" r="3.5" fill="#F7F4EE"/>
+  </g>
+  <!-- Technical Stamp -->
+  <text x="24" y="28" font-family="monospace" font-size="10" font-weight="bold" fill="#143628">DORSAL #12 · 1965</text>
+  <text x="376" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#6B1D2F" font-weight="bold">1.3L · 76 CV</text>
+</svg>

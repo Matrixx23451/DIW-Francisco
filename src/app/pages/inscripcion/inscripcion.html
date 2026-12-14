@@ -1,0 +1,253 @@
+<section class="u-section u-container" aria-labelledby="inscripcion-heading">
+  <header class="section-header">
+    <span class="section-header__eyebrow">Registro oficial de equipos · FEVA</span>
+    <h1 id="inscripcion-heading" class="section-header__title">Inscripción al I Rally Classic Motor</h1>
+    <p class="section-header__lead">
+      Completa los datos de la tripulación y del vehículo histórico (fabricación entre 1920 y 1985)
+      para recibir tu dorsal provisional de salida.
+    </p>
+  </header>
+
+  @if (confirmacion(); as c) {
+    <article class="confirmation card" aria-live="polite">
+      <div class="confirmation__header">
+        <span class="badge badge--green">INSCRIPCIÓN CONFIRMADA</span>
+        <span class="confirmation__dorsal u-mono">DORSAL #{{ c.dorsalAsignado }}</span>
+      </div>
+
+      <h2 class="confirmation__title">¡Bienvenido al Parque Cerrado, {{ c.piloto }}!</h2>
+      <p class="confirmation__lead">
+        Tu solicitud ha quedado registrada a las <strong class="u-mono">{{ c.fechaRegistro }}</strong>.
+        Deberás presentar la documentación original en las verificaciones de la Plaza Mayor.
+      </p>
+
+      <dl class="confirmation__details">
+        <div class="confirmation__item">
+          <dt>Tripulación</dt>
+          <dd>{{ c.piloto }} &amp; {{ c.copiloto }}</dd>
+        </div>
+        <div class="confirmation__item">
+          <dt>Vehículo inscrito</dt>
+          <dd>{{ c.marca }} {{ c.modelo }} ({{ c.anio }})</dd>
+        </div>
+        <div class="confirmation__item">
+          <dt>Matrícula histórica</dt>
+          <dd class="u-mono">{{ c.matricula }}</dd>
+        </div>
+        <div class="confirmation__item">
+          <dt>Categoría</dt>
+          <dd>{{ c.categoria }}</dd>
+        </div>
+        <div class="confirmation__item">
+          <dt>Contacto</dt>
+          <dd>{{ c.email }} · {{ c.telefono }}</dd>
+        </div>
+      </dl>
+
+      <button type="button" class="btn btn--secondary" (click)="nuevaInscripcion()">
+        Registrar otro vehículo
+      </button>
+    </article>
+  } @else {
+    <form
+      class="registration-form card"
+      [formGroup]="formulario"
+      (ngSubmit)="enviarInscripcion()"
+      novalidate
+    >
+      @if (enviadoConErrores() && formulario.invalid) {
+        <div class="alert alert--error" role="alert" aria-live="assertive">
+          <h2 class="alert__title">Revisa los campos obligatorios</h2>
+          <p class="alert__body">
+            Algunos datos contienen errores o están incompletos. Corrige los campos señalados en rojo.
+          </p>
+        </div>
+      }
+
+      <fieldset class="registration-form__fieldset">
+        <legend class="registration-form__legend">1. Datos de la Tripulación</legend>
+
+        <div class="registration-form__grid">
+          <div class="form-field">
+            <label class="form-field__label" for="piloto">Nombre del piloto *</label>
+            <input
+              id="piloto"
+              type="text"
+              class="form-field__input"
+              [class.form-field__input--error]="tieneError('piloto')"
+              formControlName="piloto"
+              placeholder="Ej. Carlos Mendoza"
+            />
+            @if (tieneError('piloto')) {
+              <span class="form-field__error" aria-live="polite">
+                Introduce el nombre completo del piloto (mínimo 3 caracteres).
+              </span>
+            }
+          </div>
+
+          <div class="form-field">
+            <label class="form-field__label" for="copiloto">Nombre del copiloto *</label>
+            <input
+              id="copiloto"
+              type="text"
+              class="form-field__input"
+              [class.form-field__input--error]="tieneError('copiloto')"
+              formControlName="copiloto"
+              placeholder="Ej. Elena Valdés"
+            />
+            @if (tieneError('copiloto')) {
+              <span class="form-field__error" aria-live="polite">
+                Introduce el nombre completo del copiloto (mínimo 3 caracteres).
+              </span>
+            }
+          </div>
+
+          <div class="form-field">
+            <label class="form-field__label" for="email">Correo electrónico *</label>
+            <input
+              id="email"
+              type="email"
+              class="form-field__input"
+              [class.form-field__input--error]="tieneError('email')"
+              formControlName="email"
+              placeholder="piloto@classicmotorclub.es"
+            />
+            @if (tieneError('email')) {
+              <span class="form-field__error" aria-live="polite">
+                Introduce una dirección de correo válida.
+              </span>
+            }
+          </div>
+
+          <div class="form-field">
+            <label class="form-field__label" for="telefono">Teléfono de contacto *</label>
+            <input
+              id="telefono"
+              type="tel"
+              class="form-field__input"
+              [class.form-field__input--error]="tieneError('telefono')"
+              formControlName="telefono"
+              placeholder="600 123 456"
+            />
+            @if (tieneError('telefono')) {
+              <span class="form-field__error" aria-live="polite">
+                Introduce un teléfono válido (9 a 15 dígitos).
+              </span>
+            }
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="registration-form__fieldset">
+        <legend class="registration-form__legend">2. Ficha del Vehículo Clásico</legend>
+
+        <div class="registration-form__grid">
+          <div class="form-field">
+            <label class="form-field__label" for="marca">Marca *</label>
+            <input
+              id="marca"
+              type="text"
+              class="form-field__input"
+              [class.form-field__input--error]="tieneError('marca')"
+              formControlName="marca"
+              placeholder="Ej. Alfa Romeo"
+            />
+            @if (tieneError('marca')) {
+              <span class="form-field__error" aria-live="polite">
+                Indica la marca del vehículo.
+              </span>
+            }
+          </div>
+
+          <div class="form-field">
+            <label class="form-field__label" for="modelo">Modelo *</label>
+            <input
+              id="modelo"
+              type="text"
+              class="form-field__input"
+              [class.form-field__input--error]="tieneError('modelo')"
+              formControlName="modelo"
+              placeholder="Ej. Giulia Sprint GT"
+            />
+            @if (tieneError('modelo')) {
+              <span class="form-field__error" aria-live="polite">
+                Indica el modelo del vehículo.
+              </span>
+            }
+          </div>
+
+          <div class="form-field">
+            <label class="form-field__label" for="anio">Año de fabricación (1920 - 1985) *</label>
+            <input
+              id="anio"
+              type="number"
+              class="form-field__input u-mono"
+              [class.form-field__input--error]="tieneError('anio')"
+              formControlName="anio"
+              min="1920"
+              max="1985"
+            />
+            @if (tieneError('anio')) {
+              <span class="form-field__error" aria-live="polite">
+                Solo se admiten vehículos fabricados entre 1920 y 1985.
+              </span>
+            }
+          </div>
+
+          <div class="form-field">
+            <label class="form-field__label" for="matricula">Matrícula histórica / original *</label>
+            <input
+              id="matricula"
+              type="text"
+              class="form-field__input u-mono"
+              [class.form-field__input--error]="tieneError('matricula')"
+              formControlName="matricula"
+              placeholder="H-4821-BBC"
+            />
+            @if (tieneError('matricula')) {
+              <span class="form-field__error" aria-live="polite">
+                Introduce una matrícula válida (4 a 12 caracteres alfanuméricos o guiones).
+              </span>
+            }
+          </div>
+
+          <div class="form-field">
+            <label class="form-field__label" for="categoria">Categoría de participación *</label>
+            <select
+              id="categoria"
+              class="form-field__select"
+              formControlName="categoria"
+            >
+              @for (cat of categorias; track cat) {
+                <option [value]="cat">{{ cat }}</option>
+              }
+            </select>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="registration-form__consent">
+        <label class="registration-form__checkbox-label">
+          <input
+            type="checkbox"
+            class="registration-form__checkbox"
+            formControlName="aceptaReglamento"
+          />
+          <span>
+            Acepto el Reglamento Particular del I Rally Classic Motor, la normativa de tráfico abierto
+            y confirmo que el vehículo dispone de seguro e ITV en vigor.
+          </span>
+        </label>
+        @if (tieneError('aceptaReglamento')) {
+          <span class="form-field__error" aria-live="polite">
+            Debes aceptar el reglamento oficial para completar la inscripción.
+          </span>
+        }
+      </div>
+
+      <div class="registration-form__actions">
+        <button type="submit" class="btn btn--primary">Confirmar inscripción y asignar dorsal</button>
+      </div>
+    </form>
+  }
+</section>

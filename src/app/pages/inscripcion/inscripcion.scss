@@ -1,0 +1,141 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.registration-form {
+  padding: $space-5;
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+
+  @include respond-to(tablet) {
+    padding: $space-6;
+  }
+
+  &__fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  &__legend {
+    margin-bottom: $space-4;
+    padding-bottom: $space-2;
+    width: 100%;
+    border-bottom: 2px solid $color-chrome;
+    font-family: $font-display;
+    font-size: $text-xl;
+    font-weight: 700;
+    color: $color-british-green;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-4;
+
+    @include respond-to(tablet) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  &__consent {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+    padding: $space-4;
+    background-color: $color-cream;
+    border: 1px solid $color-chrome;
+    border-radius: $radius-sm;
+  }
+
+  &__checkbox-label {
+    display: flex;
+    align-items: flex-start;
+    gap: $space-3;
+    font-size: $text-sm;
+    color: $color-ink;
+    cursor: pointer;
+  }
+
+  &__checkbox {
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+    accent-color: $color-british-green;
+    flex-shrink: 0;
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+  }
+}
+
+.confirmation {
+  padding: $space-6;
+  border-top: 5px solid $color-success;
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+
+  &__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-3;
+  }
+
+  &__dorsal {
+    padding: $space-2 $space-4;
+    background-color: $color-british-green;
+    color: $color-cream;
+    border-radius: $radius-sm;
+    font-size: $text-lg;
+    font-weight: 700;
+    border: 2px solid $color-leather-light;
+  }
+
+  &__title {
+    margin-bottom: 0;
+    font-size: $text-2xl;
+  }
+
+  &__lead {
+    margin-bottom: 0;
+    color: $color-text-muted;
+  }
+
+  &__details {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-3;
+    margin: 0;
+    padding: $space-4;
+    background-color: $color-cream;
+    border: 1px solid $color-chrome;
+    border-radius: $radius-sm;
+
+    @include respond-to(tablet) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    dt {
+      font-size: $text-xs;
+      font-weight: 600;
+      color: $color-text-muted;
+    }
+
+    dd {
+      margin: 0;
+      font-weight: 600;
+      color: $color-ink;
+    }
+  }
+}

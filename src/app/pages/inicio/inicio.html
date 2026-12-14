@@ -1,0 +1,104 @@
+<section class="hero">
+  <div class="hero__inner u-container">
+    <div class="hero__content">
+      <span class="hero__eyebrow u-mono">EDICIÓN INAUGURAL · REGULARIDAD HISTÓRICA FEVA</span>
+      <h1 class="hero__title">I Rally &amp; Concentración Histórica Classic Motor</h1>
+      <p class="hero__lead">
+        Una jornada dedicada a la elegancia mecánica, la precisión cronográfica y el espíritu
+        del automovilismo clásico por los puertos de montaña de la Sierra.
+      </p>
+
+      <div class="hero__actions">
+        <a class="btn btn--primary" routerLink="/inscripcion">Inscribir equipo</a>
+        <a class="btn btn--outline hero__btn-light" routerLink="/catalogo">Explorar catálogo</a>
+      </div>
+    </div>
+
+    <aside class="hero__telemetry" aria-label="Datos clave del evento">
+      <div class="hero__stat">
+        <span class="hero__stat-label">Fecha oficial</span>
+        <span class="hero__stat-value u-mono">16 MAYO 2026</span>
+      </div>
+      <div class="hero__stat">
+        <span class="hero__stat-label">Recorrido total</span>
+        <span class="hero__stat-value u-mono">168,4 KM</span>
+      </div>
+      <div class="hero__stat">
+        <span class="hero__stat-label">Tramos de regularidad</span>
+        <span class="hero__stat-value u-mono">3 SECTORES · 2.450 M+</span>
+      </div>
+      <div class="hero__stat">
+        <span class="hero__stat-label">Parque Cerrado</span>
+        <span class="hero__stat-value">Plaza Mayor de San Lorenzo</span>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="u-section u-container" aria-labelledby="destacados-heading">
+  <header class="section-header">
+    <span class="section-header__eyebrow">Selección oficial</span>
+    <h2 id="destacados-heading" class="section-header__title">Vehículos Destacados</h2>
+    <p class="section-header__lead">
+      Una muestra curada de las joyas mecánicas inscritas en esta primera edición.
+    </p>
+  </header>
+
+  @if (cargando()) {
+    <p class="alert" role="status">Cargando vehículos destacados...</p>
+  } @else {
+    <div class="featured-grid">
+      @for (vehiculo of destacados(); track vehiculo.id) {
+        <app-vehiculo-card [vehiculo]="vehiculo" [mostrarAccion]="false" />
+      }
+    </div>
+  }
+
+  <div class="featured-footer">
+    <a class="btn btn--secondary" routerLink="/catalogo">Ver catálogo completo</a>
+  </div>
+</section>
+
+<section class="u-section location-band" aria-labelledby="mapa-heading">
+  <div class="u-container location-band__grid">
+    <div class="location-band__info">
+      <header class="section-header">
+        <span class="section-header__eyebrow">Punto de encuentro oficial</span>
+        <h2 id="mapa-heading" class="section-header__title">Parque Cerrado · Plaza Mayor</h2>
+        <p class="section-header__lead">
+          Acceso directo desde la carretera M-600. Apertura de verificaciones técnicas y entrega
+          de dorsales a partir de las 08:00 h.
+        </p>
+      </header>
+
+      <dl class="location-band__coords">
+        <div class="location-band__coord-item">
+          <dt class="location-band__coord-label">Coordenadas GPS</dt>
+          <dd class="location-band__coord-value u-mono">40°35'34"N · 04°08'52"W</dd>
+        </div>
+        <div class="location-band__coord-item">
+          <dt class="location-band__coord-label">Altitud base</dt>
+          <dd class="location-band__coord-value u-mono">920 metros</dd>
+        </div>
+        <div class="location-band__coord-item">
+          <dt class="location-band__coord-label">Salida primer participante</dt>
+          <dd class="location-band__coord-value u-mono">09:45 h (Intervalo 60 s)</dd>
+        </div>
+      </dl>
+
+      <a class="btn btn--outline" routerLink="/itinerario">Consultar itinerario completo</a>
+    </div>
+
+    <figure class="location-band__map card">
+      <img
+        src="images/mapa-parque-cerrado.svg"
+        alt="Plano técnico del Parque Cerrado en la Plaza Mayor de San Lorenzo con coordenadas 40°35'34&quot;N 04°08'52&quot;W"
+        width="640"
+        height="360"
+      />
+      <figcaption class="location-band__caption u-mono">
+        Plano técnico oficial · Zona de verificaciones y podio de salida
+      </figcaption>
+    </figure>
+  </div>
+</section>

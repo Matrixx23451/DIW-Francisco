@@ -1,0 +1,254 @@
+@use 'sass:color';
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'reset';
+@use 'utilities';
+
+// Enlace de salto accesible (WCAG)
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: $space-4;
+  z-index: 1000;
+  padding: $space-3 $space-4;
+  background-color: $color-british-green;
+  color: $color-cream;
+  font-weight: 600;
+  border-radius: $radius-sm;
+  text-decoration: none;
+
+  &:focus {
+    top: $space-4;
+  }
+}
+
+// Encabezado de sección reutilizable (BEM)
+.section-header {
+  margin-bottom: $space-6;
+  border-left: 4px solid $color-burgundy;
+  padding-left: $space-4;
+
+  &__eyebrow {
+    display: block;
+    margin-bottom: $space-1;
+    font-family: $font-mono;
+    font-size: $text-xs;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: $color-leather;
+  }
+
+  &__title {
+    margin-bottom: $space-2;
+    font-size: $text-2xl;
+
+    @include respond-to(tablet) {
+      font-size: $text-3xl;
+    }
+  }
+
+  &__lead {
+    margin-bottom: 0;
+    color: $color-text-muted;
+    max-width: 65ch;
+  }
+}
+
+// Botones BEM
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  padding: $space-3 $space-5;
+  border: 2px solid transparent;
+  border-radius: $radius-sm;
+  font-family: $font-sans;
+  font-size: $text-sm;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color $transition-base, color $transition-base, border-color $transition-base, transform $transition-base;
+
+  &:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  &:disabled,
+  &--disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &--primary {
+    background-color: $color-burgundy;
+    color: $color-cream;
+
+    &:hover:not(:disabled) {
+      background-color: $color-burgundy-dark;
+    }
+  }
+
+  &--secondary {
+    background-color: $color-british-green;
+    color: $color-cream;
+
+    &:hover:not(:disabled) {
+      background-color: $color-british-green-light;
+    }
+  }
+
+  &--outline {
+    background-color: transparent;
+    border-color: $color-british-green;
+    color: $color-british-green;
+
+    &:hover:not(:disabled) {
+      background-color: $color-british-green;
+      color: $color-cream;
+    }
+  }
+
+  &--sm {
+    padding: $space-2 $space-3;
+    font-size: $text-xs;
+  }
+}
+
+// Insignias / Badges BEM
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.65rem;
+  border-radius: $radius-pill;
+  font-family: $font-mono;
+  font-size: $text-xs;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  border: 1px solid transparent;
+
+  &--green {
+    background-color: rgba($color-british-green, 0.1);
+    color: $color-british-green;
+    border-color: rgba($color-british-green, 0.25);
+  }
+
+  &--burgundy {
+    background-color: rgba($color-burgundy, 0.1);
+    color: $color-burgundy;
+    border-color: rgba($color-burgundy, 0.25);
+  }
+
+  &--leather {
+    background-color: rgba($color-leather, 0.12);
+    color: $color-leather;
+    border-color: rgba($color-leather, 0.3);
+  }
+
+  &--chrome {
+    background-color: $color-chrome;
+    color: $color-ink;
+    border-color: color.adjust($color-chrome, $lightness: -12%);
+  }
+}
+
+// Tarjeta base BEM
+.card {
+  background-color: $color-surface;
+  border: 1px solid $color-chrome;
+  border-radius: $radius-md;
+  box-shadow: $shadow-sm;
+  overflow: hidden;
+  transition: box-shadow $transition-base, transform $transition-base;
+
+  &:hover {
+    box-shadow: $shadow-md;
+    transform: translateY(-2px);
+  }
+}
+
+// Campos de formulario BEM
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+
+  &__label {
+    font-size: $text-sm;
+    font-weight: 600;
+    color: $color-british-green;
+  }
+
+  &__input,
+  &__select {
+    width: 100%;
+    padding: $space-3;
+    border: 1.5px solid $color-border;
+    border-radius: $radius-sm;
+    background-color: $color-surface;
+    font-family: $font-sans;
+    font-size: $text-base;
+    color: $color-ink;
+    transition: border-color $transition-base, box-shadow $transition-base;
+
+    &:focus {
+      border-color: $color-british-green;
+    }
+
+    &--error {
+      border-color: $color-error;
+      background-color: rgba($color-error, 0.03);
+    }
+  }
+
+  &__error {
+    font-size: $text-xs;
+    font-weight: 500;
+    color: $color-error;
+  }
+
+  &__hint {
+    font-size: $text-xs;
+    color: $color-text-muted;
+  }
+}
+
+// Alertas BEM
+.alert {
+  padding: $space-4;
+  border-radius: $radius-md;
+  border-left: 4px solid $color-british-green;
+  background-color: $color-surface;
+  box-shadow: $shadow-sm;
+
+  &--success {
+    border-left-color: $color-success;
+    background-color: rgba($color-success, 0.07);
+  }
+
+  &--warning {
+    border-left-color: $color-warning;
+    background-color: rgba($color-warning, 0.08);
+  }
+
+  &--error {
+    border-left-color: $color-error;
+    background-color: rgba($color-error, 0.07);
+  }
+
+  &__title {
+    margin-bottom: $space-1;
+    font-family: $font-sans;
+    font-size: $text-base;
+    font-weight: 700;
+    color: $color-ink;
+  }
+
+  &__body {
+    margin-bottom: 0;
+    font-size: $text-sm;
+    color: $color-text-muted;
+  }
+}

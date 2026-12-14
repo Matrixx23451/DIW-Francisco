@@ -1,0 +1,91 @@
+<header class="site-header">
+  <div class="site-header__inner u-container">
+    <a class="site-header__brand" routerLink="/" (click)="cerrarMenu()">
+      <img
+        class="site-header__crest"
+        src="images/club-crest.svg"
+        alt="Emblema oficial de Classic Motor Club"
+        width="44"
+        height="44"
+      />
+      <span class="site-header__titles">
+        <span class="site-header__title">Classic Motor</span>
+        <span class="site-header__subtitle">I Rally &amp; Concentración Histórica</span>
+      </span>
+    </a>
+
+    <button
+      type="button"
+      class="site-header__toggle"
+      [attr.aria-expanded]="menuAbierto()"
+      aria-controls="main-navigation"
+      aria-label="Abrir o cerrar menú de navegación"
+      (click)="alternarMenu()"
+    >
+      <span class="site-header__toggle-bar"></span>
+      <span class="site-header__toggle-bar"></span>
+      <span class="site-header__toggle-bar"></span>
+    </button>
+
+    <nav
+      id="main-navigation"
+      class="site-nav"
+      [class.site-nav--open]="menuAbierto()"
+      aria-label="Navegación principal"
+    >
+      <ul class="site-nav__list">
+        <li class="site-nav__item">
+          <a
+            class="site-nav__link"
+            routerLink="/"
+            routerLinkActive="site-nav__link--active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            (click)="cerrarMenu()"
+          >
+            Inicio
+          </a>
+        </li>
+        <li class="site-nav__item">
+          <a
+            class="site-nav__link"
+            routerLink="/catalogo"
+            routerLinkActive="site-nav__link--active"
+            (click)="cerrarMenu()"
+          >
+            Catálogo
+          </a>
+        </li>
+        <li class="site-nav__item">
+          <a
+            class="site-nav__link"
+            routerLink="/itinerario"
+            routerLinkActive="site-nav__link--active"
+            (click)="cerrarMenu()"
+          >
+            Itinerario
+          </a>
+        </li>
+        <li class="site-nav__item">
+          <a
+            class="site-nav__link"
+            routerLink="/inscripcion"
+            routerLinkActive="site-nav__link--active"
+            (click)="cerrarMenu()"
+          >
+            Inscripción
+          </a>
+        </li>
+        <li class="site-nav__item">
+          <a
+            class="site-nav__link site-nav__link--accent"
+            routerLink="/guia-estilo"
+            routerLinkActive="site-nav__link--active"
+            (click)="cerrarMenu()"
+          >
+            Guía de Estilo
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>

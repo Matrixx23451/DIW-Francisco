@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Emblema oficial Classic Motor Club">
+  <circle cx="60" cy="60" r="56" fill="#143628" stroke="#C68B59" stroke-width="4"/>
+  <circle cx="60" cy="60" r="48" fill="none" stroke="#D4D8DD" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <circle cx="60" cy="60" r="36" fill="#F7F4EE" stroke="#6B1D2F" stroke-width="2.5"/>
+  <path d="M60 28 L60 34 M60 86 L60 92 M28 60 L34 60 M86 60 L92 60" stroke="#143628" stroke-width="2" stroke-linecap="round"/>
+  <path d="M38 66 C42 54, 52 50, 62 50 C72 50, 80 54, 83 62 L85 66 L36 66 Z" fill="#6B1D2F"/>
+  <circle cx="46" cy="68" r="6" fill="#1C1E21" stroke="#D4D8DD" stroke-width="2"/>
+  <circle cx="74" cy="68" r="6" fill="#1C1E21" stroke="#D4D8DD" stroke-width="2"/>
+  <text x="60" y="45" text-anchor="middle" font-family="Georgia, serif" font-size="8" font-weight="bold" fill="#143628" letter-spacing="1">CMC · 1926</text>
+  <text x="60" y="81" text-anchor="middle" font-family="monospace" font-size="7" font-weight="bold" fill="#6B1D2F">I RALLY</text>
+</svg>

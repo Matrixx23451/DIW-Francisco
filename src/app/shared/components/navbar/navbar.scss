@@ -1,0 +1,139 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: $color-british-green;
+  color: $color-cream;
+  border-bottom: 3px solid $color-leather-light;
+  box-shadow: $shadow-md;
+
+  &__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-3;
+    padding-block: $space-3;
+  }
+
+  &__brand {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+    text-decoration: none;
+    color: $color-cream;
+  }
+
+  &__crest {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+  }
+
+  &__titles {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-size: $text-lg;
+    font-weight: 700;
+    line-height: 1.1;
+    color: $color-cream;
+  }
+
+  &__subtitle {
+    font-family: $font-mono;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    color: $color-leather-light;
+  }
+
+  &__toggle {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 42px;
+    height: 42px;
+    padding: $space-2;
+    background-color: rgba($color-cream, 0.08);
+    border: 1px solid rgba($color-chrome, 0.35);
+    border-radius: $radius-sm;
+    cursor: pointer;
+
+    @include respond-to(tablet) {
+      display: none;
+    }
+  }
+
+  &__toggle-bar {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: $color-cream;
+    border-radius: 2px;
+  }
+}
+
+.site-nav {
+  display: none;
+  width: 100%;
+  padding-top: $space-3;
+  border-top: 1px solid rgba($color-chrome, 0.2);
+
+  &--open {
+    display: block;
+  }
+
+  @include respond-to(tablet) {
+    display: block;
+    width: auto;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    @include respond-to(tablet) {
+      flex-direction: row;
+      align-items: center;
+      gap: $space-1;
+    }
+  }
+
+  &__link {
+    display: block;
+    padding: $space-2 $space-3;
+    border-radius: $radius-sm;
+    font-size: $text-sm;
+    font-weight: 500;
+    color: $color-cream;
+    text-decoration: none;
+    transition: background-color $transition-base, color $transition-base;
+
+    &:hover {
+      background-color: rgba($color-cream, 0.12);
+    }
+
+    &--active {
+      background-color: $color-burgundy;
+      color: $color-cream;
+      font-weight: 600;
+    }
+
+    &--accent {
+      border: 1px solid rgba($color-leather-light, 0.55);
+    }
+  }
+}

@@ -1,0 +1,125 @@
+<section class="u-section u-container" aria-labelledby="guia-heading">
+  <header class="section-header">
+    <span class="section-header__eyebrow">Sistema de Diseño · src/styles/_variables.scss</span>
+    <h1 id="guia-heading" class="section-header__title">Guía de Estilo Interactiva</h1>
+    <p class="section-header__lead">
+      Documentación viva de los tokens cromáticos, tipográficos, estados interactivos y
+      componentes BEM de la plataforma Classic Motor Club.
+    </p>
+  </header>
+
+  <section class="guide-block" aria-labelledby="paleta-heading">
+    <h2 id="paleta-heading" class="guide-block__title">1. Paleta Cromática Oficial</h2>
+    <div class="swatch-grid">
+      @for (color of colores; track color.variable) {
+        <article class="swatch-card card">
+          <div class="swatch-card__color" [style.background-color]="color.hex"></div>
+          <div class="swatch-card__body">
+            <h3 class="swatch-card__name">{{ color.nombre }}</h3>
+            <code class="swatch-card__token u-mono">{{ color.variable }}</code>
+            <span class="swatch-card__hex u-mono">{{ color.hex }}</span>
+            <p class="swatch-card__usage">{{ color.uso }}</p>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="guide-block" aria-labelledby="tipografia-heading">
+    <h2 id="tipografia-heading" class="guide-block__title">2. Jerarquía Tipográfica</h2>
+    <div class="type-showcase card">
+      <div class="type-showcase__row">
+        <span class="type-showcase__label u-mono">H1 · Playfair Display</span>
+        <h1 class="type-showcase__sample">I Rally &amp; Concentración Histórica Classic Motor</h1>
+      </div>
+      <div class="type-showcase__row">
+        <span class="type-showcase__label u-mono">H2 · Playfair Display</span>
+        <h2 class="type-showcase__sample">Parque Cerrado y Verificaciones Técnicas</h2>
+      </div>
+      <div class="type-showcase__row">
+        <span class="type-showcase__label u-mono">H3 · Playfair Display</span>
+        <h3 class="type-showcase__sample">Jaguar XK120 Roadster (1953)</h3>
+      </div>
+      <div class="type-showcase__row">
+        <span class="type-showcase__label u-mono">H4 · Playfair Display</span>
+        <h4 class="type-showcase__sample">Historial Deportivo y Homologación FEVA</h4>
+      </div>
+      <div class="type-showcase__row">
+        <span class="type-showcase__label u-mono">Párrafo · Inter</span>
+        <p class="type-showcase__sample">
+          La regularidad histórica exige mantener una velocidad media constante por carreteras
+          abiertas al tráfico con precisión cronográfica.
+        </p>
+      </div>
+      <div class="type-showcase__row">
+        <span class="type-showcase__label u-mono">Telemetría · JetBrains Mono</span>
+        <p class="type-showcase__sample u-mono">
+          TC-03 NAVACERRADA · 63,4 KM · 46,0 KM/H · 40°35'34"N 04°08'52"W
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="guide-block" aria-labelledby="botones-heading">
+    <h2 id="botones-heading" class="guide-block__title">3. Botones y Estados Interactivos</h2>
+    <div class="states-panel card">
+      <p class="states-panel__hint">
+        Interactúa con los botones o navega con la tecla <kbd class="u-mono">Tab</kbd> para verificar
+        el anillo de foco de alto contraste (<code class="u-mono">:focus-visible</code>).
+      </p>
+      <div class="states-panel__group">
+        <button type="button" class="btn btn--primary">Primario (.btn--primary)</button>
+        <button type="button" class="btn btn--secondary">Secundario (.btn--secondary)</button>
+        <button type="button" class="btn btn--outline">Contorno (.btn--outline)</button>
+        <button type="button" class="btn btn--primary" disabled>Deshabilitado (:disabled)</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="guide-block" aria-labelledby="componentes-heading">
+    <h2 id="componentes-heading" class="guide-block__title">4. Componentes Base (Badges, Inputs y Alertas)</h2>
+    <div class="components-grid">
+      <article class="component-demo card">
+        <h3 class="component-demo__title">Insignias de Categoría (.badge)</h3>
+        <div class="component-demo__row">
+          <span class="badge badge--green">Pre-1960</span>
+          <span class="badge badge--burgundy">GT Clásicos</span>
+          <span class="badge badge--leather">Turismos Históricos</span>
+          <span class="badge badge--chrome">Sport</span>
+        </div>
+      </article>
+
+      <article class="component-demo card">
+        <h3 class="component-demo__title">Campos de Formulario (.form-field)</h3>
+        <div class="form-field">
+          <label class="form-field__label" for="demo-input">Dorsal o matrícula</label>
+          <input
+            id="demo-input"
+            type="text"
+            class="form-field__input u-mono"
+            value="H-4821-BBC"
+          />
+          <span class="form-field__hint">Formato histórico homologado</span>
+        </div>
+      </article>
+
+      <article class="component-demo card component-demo--wide">
+        <h3 class="component-demo__title">Alertas del Sistema (.alert)</h3>
+        <div class="alerts-stack">
+          <div class="alert alert--success">
+            <h4 class="alert__title">Verificación superada</h4>
+            <p class="alert__body">Cronómetro calibrado y documentación FEVA validada.</p>
+          </div>
+          <div class="alert alert--warning">
+            <h4 class="alert__title">Control horario próximo</h4>
+            <p class="alert__body">Acceso al Parque Cerrado recomendado 30 minutos antes de la salida.</p>
+          </div>
+          <div class="alert alert--error">
+            <h4 class="alert__title">Error de validación</h4>
+            <p class="alert__body">El año de fabricación debe estar comprendido entre 1920 y 1985.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+</section>

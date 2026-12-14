@@ -1,0 +1,163 @@
+[
+  {
+    "id": 1,
+    "dorsal": "01",
+    "marca": "Jaguar",
+    "modelo": "XK120 Roadster",
+    "anio": 1953,
+    "categoria": "Pre-1960",
+    "potenciaCv": 160,
+    "cilindrada": "3.442 cc (6 cilindros en línea)",
+    "pais": "Reino Unido",
+    "piloto": "Carlos Mendoza",
+    "copiloto": "Elena Valdés",
+    "destacado": true,
+    "imagen": "images/car-jaguar-xk120.svg",
+    "resumen": "Carrocería biplaza de aluminio en British Racing Green con doble árbol de levas y cronómetro Heuer de época en tablero.",
+    "historialDeportivo": [
+      "Participación en Mille Miglia Storica (2022)",
+      "1.º Clase Pre-1960 en Rally Costa Brava Histórico (2024)",
+      "Premio Elegancia Parque Cerrado Sierra Norte (2025)"
+    ]
+  },
+  {
+    "id": 2,
+    "dorsal": "04",
+    "marca": "Porsche",
+    "modelo": "356 B Super 90",
+    "anio": 1962,
+    "categoria": "GT Clásicos",
+    "potenciaCv": 90,
+    "cilindrada": "1.582 cc (Bóxer 4 cilindros)",
+    "pais": "Alemania",
+    "piloto": "Javier Serrano",
+    "copiloto": "Lucía Herrera",
+    "destacado": true,
+    "imagen": "images/car-porsche-356.svg",
+    "resumen": "Coupé ligero de Stuttgart equipado con doble carburador Solex y sistema de medición Terratrip calibrado a la décima.",
+    "historialDeportivo": [
+      "3.º Absoluto en Rally de Regularidad de Invierno (2023)",
+      "Vencedor Tramo Cronometrado Puerto de Navacerrada (2024)"
+    ]
+  },
+  {
+    "id": 3,
+    "dorsal": "07",
+    "marca": "Alfa Romeo",
+    "modelo": "Giulia Sprint GT Veloce",
+    "anio": 1966,
+    "categoria": "GT Clásicos",
+    "potenciaCv": 109,
+    "cilindrada": "1.570 cc (4 cilindros Twin Cam)",
+    "pais": "Italia",
+    "piloto": "Marco Bellini",
+    "copiloto": "Sofía Navarro",
+    "destacado": true,
+    "imagen": "images/car-alfa-gtv.svg",
+    "resumen": "Diseño Bertone en Rosso Alfa con diferencial autoblocante y llantas Campagnolo de magnesio.",
+    "historialDeportivo": [
+      "Finisher Tour Auto Optic 2000 (2023)",
+      "2.º Categoría GT en Clásica de los Pirineos (2025)"
+    ]
+  },
+  {
+    "id": 4,
+    "dorsal": "12",
+    "marca": "Mini",
+    "modelo": "Cooper S 1275 MkI",
+    "anio": 1965,
+    "categoria": "Turismos Históricos",
+    "potenciaCv": 76,
+    "cilindrada": "1.275 cc (4 cilindros transversal)",
+    "pais": "Reino Unido",
+    "piloto": "Andrés Giménez",
+    "copiloto": "Paula Ortiz",
+    "destacado": false,
+    "imagen": "images/car-mini-cooper.svg",
+    "resumen": "Configuración Monte Carlo con faros auxiliares Lucas, suspensión Hydrolastic y jaula histórica homologada FIA.",
+    "historialDeportivo": [
+      "1.º Clase H1 en Rally Monte-Carlo Historique Reg. (2024)",
+      "Mejor equipo mixto en Copa Centro de Regularidad (2025)"
+    ]
+  },
+  {
+    "id": 5,
+    "dorsal": "15",
+    "marca": "Mercedes-Benz",
+    "modelo": "300 SL Gullwing",
+    "anio": 1955,
+    "categoria": "Pre-1960",
+    "potenciaCv": 215,
+    "cilindrada": "2.996 cc (Inyección mecánica Bosch)",
+    "pais": "Alemania",
+    "piloto": "Federico Ruiz",
+    "copiloto": "Beatriz Castro",
+    "destacado": true,
+    "imagen": "images/car-mercedes-300sl.svg",
+    "resumen": "Chasis tubular espacial con puertas alas de gaviota y tapicería de cuero coñac original restaurada en 2021.",
+    "historialDeportivo": [
+      "Invitado de honor Concurso Villa d'Este (2023)",
+      "Dorsal 01 en Concentración Histórica Ibérica (2024)"
+    ]
+  },
+  {
+    "id": 6,
+    "dorsal": "19",
+    "marca": "Lancia",
+    "modelo": "Fulvia Coupé 1.6 HF",
+    "anio": 1971,
+    "categoria": "Sport",
+    "potenciaCv": 115,
+    "cilindrada": "1.584 cc (V4 estrecho)",
+    "pais": "Italia",
+    "piloto": "Mateo Ibáñez",
+    "copiloto": "Clara Domínguez",
+    "destacado": false,
+    "imagen": "images/car-lancia-fulvia.svg",
+    "resumen": "Especificación Corsa con capó en negro mate, doble faro halógeno Carello y relación de cambio corta.",
+    "historialDeportivo": [
+      "2.º Absoluto Rally Asturias Histórico (2024)",
+      "1.º Tramo Nocturno Sierra de Guadarrama (2025)"
+    ]
+  },
+  {
+    "id": 7,
+    "dorsal": "23",
+    "marca": "BMW",
+    "modelo": "2002 tii",
+    "anio": 1973,
+    "categoria": "Turismos Históricos",
+    "potenciaCv": 130,
+    "cilindrada": "1.990 cc (Inyección Kugelfischer)",
+    "pais": "Alemania",
+    "piloto": "Diego Morales",
+    "copiloto": "Nuria Blanco",
+    "destacado": false,
+    "imagen": "images/car-bmw-2002.svg",
+    "resumen": "Berlina deportiva de dos puertas con instrumentación VDO adicional y frenos ventilados de serie especial.",
+    "historialDeportivo": [
+      "4.º Categoría Turismos en Rally España Histórico (2024)",
+      "Trofeo Regularidad Constante 50 km/h (2025)"
+    ]
+  },
+  {
+    "id": 8,
+    "dorsal": "28",
+    "marca": "Alpine",
+    "modelo": "A110 1600S Berlinette",
+    "anio": 1972,
+    "categoria": "Sport",
+    "potenciaCv": 138,
+    "cilindrada": "1.565 cc (4 cilindros trasero)",
+    "pais": "Francia",
+    "piloto": "Raúl Vega",
+    "copiloto": "Carmen Prieto",
+    "destacado": false,
+    "imagen": "images/car-alpine-a110.svg",
+    "resumen": "Carrocería de fibra ultraligera (715 kg) preparada para puertos de montaña con dirección directa y cronos Twinmaster.",
+    "historialDeportivo": [
+      "1.º Absoluto Rallye de Regularidad Sierra de Francia (2024)",
+      "Record de regularidad en Tramo 3 El Vellón (2025)"
+    ]
+  }
+]

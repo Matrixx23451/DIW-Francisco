@@ -1,0 +1,150 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.guide-block {
+  margin-bottom: $space-7;
+
+  &__title {
+    margin-bottom: $space-4;
+    padding-bottom: $space-2;
+    border-bottom: 2px solid $color-chrome;
+    font-size: $text-xl;
+  }
+}
+
+.swatch-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-4;
+
+  @include respond-to(tablet) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond-to(desktop) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.swatch-card {
+  display: flex;
+  flex-direction: column;
+
+  &__color {
+    height: 84px;
+    border-bottom: 1px solid $color-chrome;
+  }
+
+  &__body {
+    padding: $space-4;
+    display: flex;
+    flex-direction: column;
+    gap: $space-1;
+  }
+
+  &__name {
+    margin-bottom: 0;
+    font-size: $text-base;
+  }
+
+  &__token {
+    font-size: $text-xs;
+    color: $color-burgundy;
+    font-weight: 600;
+  }
+
+  &__hex {
+    font-size: $text-xs;
+    color: $color-text-muted;
+  }
+
+  &__usage {
+    margin: $space-1 0 0;
+    font-size: $text-xs;
+    color: $color-text-muted;
+  }
+}
+
+.type-showcase {
+  padding: $space-5;
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+
+  &__row {
+    display: flex;
+    flex-direction: column;
+    gap: $space-1;
+    padding-bottom: $space-3;
+    border-bottom: 1px solid $color-chrome;
+  }
+
+  &__label {
+    font-size: $text-xs;
+    color: $color-leather;
+    font-weight: 600;
+  }
+
+  &__sample {
+    margin-bottom: 0;
+  }
+}
+
+.states-panel {
+  padding: $space-5;
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+
+  &__hint {
+    margin-bottom: 0;
+    font-size: $text-sm;
+    color: $color-text-muted;
+  }
+
+  &__group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-3;
+  }
+}
+
+.components-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-4;
+
+  @include respond-to(tablet) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.component-demo {
+  padding: $space-5;
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+
+  &--wide {
+    @include respond-to(tablet) {
+      grid-column: span 2;
+    }
+  }
+
+  &__title {
+    margin-bottom: 0;
+    font-size: $text-lg;
+  }
+
+  &__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2;
+  }
+}
+
+.alerts-stack {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+}

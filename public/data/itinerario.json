@@ -1,0 +1,81 @@
+{
+  "evento": "I Rally & Concentración Histórica Classic Motor",
+  "fecha": "Sábado, 16 de mayo de 2026",
+  "sede": "Plaza Mayor de San Lorenzo · Parque Cerrado Oficial",
+  "distanciaTotalKm": 168.4,
+  "desnivelAcumuladoM": 2450,
+  "tramos": [
+    {
+      "id": 1,
+      "codigo": "TC-00",
+      "hora": "08:00 - 09:30",
+      "titulo": "Verificaciones Administrativas y Técnicas",
+      "ubicacion": "Plaza Mayor · Parque Cerrado",
+      "tipo": "Verificación",
+      "distanciaKm": 0,
+      "desnivelM": 920,
+      "velocidadMedia": "N/A",
+      "descripcion": "Entrega de dorsales, placas del rally, libro de ruta (Roadbook) y calibración de cronómetros mecánicos y Terratrip."
+    },
+    {
+      "id": 2,
+      "codigo": "TC-01",
+      "hora": "09:45 - 11:15",
+      "titulo": "Salida Protocolaria y Tramo Sierra Norte",
+      "ubicacion": "Salida Arcos Reales → Puerto de la Cruz Verde",
+      "tipo": "Regularidad",
+      "distanciaKm": 46.2,
+      "desnivelM": 1256,
+      "velocidadMedia": "48 km/h",
+      "descripcion": "Primer sector de regularidad abierta con 6 controles horarios secretos (CH) en ascenso técnico de media montaña."
+    },
+    {
+      "id": 3,
+      "codigo": "TC-02",
+      "hora": "11:30 - 13:15",
+      "titulo": "Tramo Embalse y Valle del Lozoya",
+      "ubicacion": "Robledo → Valle del Lozoya → Rascafría",
+      "tipo": "Regularidad",
+      "distanciaKm": 58.8,
+      "desnivelM": 1410,
+      "velocidadMedia": "49.5 km/h",
+      "descripcion": "Sector mixto rápido y técnico bordeando el embalse. Incluye cambio de media en el kilómetro 28,4."
+    },
+    {
+      "id": 4,
+      "codigo": "NEUT",
+      "hora": "13:30 - 15:15",
+      "titulo": "Neutralización, Exposición y Almuerzo de Hermandad",
+      "ubicacion": "Real Monasterio · Explanada Histórica",
+      "tipo": "Neutralización",
+      "distanciaKm": 0,
+      "desnivelM": 1160,
+      "velocidadMedia": "N/A",
+      "descripcion": "Estacionamiento abierto al público para admirar los vehículos históricos y comida oficial de pilotos y copilotos."
+    },
+    {
+      "id": 5,
+      "codigo": "TC-03",
+      "hora": "15:30 - 17:45",
+      "titulo": "Tramo Reina: Puerto de Navacerrada y Cotos",
+      "ubicacion": "Rascafría → Cotos → Plaza Mayor",
+      "tipo": "Regularidad",
+      "distanciaKm": 63.4,
+      "desnivelM": 1830,
+      "velocidadMedia": "46 km/h",
+      "descripcion": "Sector decisivo de la jornada con horquillas clásicas, control de paso en cumbre y retorno al Parque Cerrado."
+    },
+    {
+      "id": 6,
+      "codigo": "META",
+      "hora": "18:30 - 20:00",
+      "titulo": "Llegada a Meta, Clasificación y Entrega de Trofeos",
+      "ubicacion": "Plaza Mayor · Podio Oficial Classic Motor Club",
+      "tipo": "Ceremonia",
+      "distanciaKm": 0,
+      "desnivelM": 920,
+      "velocidadMedia": "N/A",
+      "descripcion": "Publicación de tiempos por categoría, copa de honor y entrega de trofeos conmemorativos de la I Edición."
+    }
+  ]
+}

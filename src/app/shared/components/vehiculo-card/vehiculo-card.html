@@ -1,0 +1,52 @@
+<article class="vehicle-card card">
+  <div class="vehicle-card__media">
+    <img
+      class="vehicle-card__image"
+      [src]="vehiculo().imagen"
+      [alt]="vehiculo().marca + ' ' + vehiculo().modelo + ' de ' + vehiculo().anio"
+      width="400"
+      height="210"
+    />
+    <span class="vehicle-card__dorsal u-mono">#{{ vehiculo().dorsal }}</span>
+  </div>
+
+  <div class="vehicle-card__body">
+    <div class="vehicle-card__meta">
+      <span class="badge badge--green">{{ vehiculo().categoria }}</span>
+      <span class="vehicle-card__year u-mono">{{ vehiculo().anio }}</span>
+    </div>
+
+    <h3 class="vehicle-card__title">
+      {{ vehiculo().marca }} {{ vehiculo().modelo }}
+    </h3>
+
+    <p class="vehicle-card__summary">{{ vehiculo().resumen }}</p>
+
+    <dl class="vehicle-card__specs">
+      <div class="vehicle-card__spec">
+        <dt class="vehicle-card__spec-label">Potencia</dt>
+        <dd class="vehicle-card__spec-value u-mono">{{ vehiculo().potenciaCv }} CV</dd>
+      </div>
+      <div class="vehicle-card__spec">
+        <dt class="vehicle-card__spec-label">Cilindrada</dt>
+        <dd class="vehicle-card__spec-value">{{ vehiculo().cilindrada }}</dd>
+      </div>
+      <div class="vehicle-card__spec">
+        <dt class="vehicle-card__spec-label">Equipo</dt>
+        <dd class="vehicle-card__spec-value">{{ vehiculo().piloto }} / {{ vehiculo().copiloto }}</dd>
+      </div>
+    </dl>
+
+    @if (mostrarAccion()) {
+      <div class="vehicle-card__actions">
+        <button
+          type="button"
+          class="btn btn--outline btn--sm vehicle-card__btn"
+          (click)="abrirFicha()"
+        >
+          Ver ficha completa
+        </button>
+      </div>
+    }
+  </div>
+</article>

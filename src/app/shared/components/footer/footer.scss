@@ -1,0 +1,99 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.site-footer {
+  margin-top: $space-8;
+  background-color: $color-british-green;
+  color: $color-chrome;
+  border-top: 4px solid $color-burgundy;
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-6;
+    padding-block: $space-7;
+
+    @include respond-to(tablet) {
+      grid-template-columns: 1.5fr 1fr 1fr;
+    }
+  }
+
+  &__brand {
+    display: flex;
+    align-items: flex-start;
+    gap: $space-4;
+  }
+
+  &__crest {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+  }
+
+  &__title {
+    margin-bottom: $space-2;
+    font-size: $text-lg;
+    color: $color-cream;
+  }
+
+  &__heading {
+    margin-bottom: $space-3;
+    font-family: $font-mono;
+    font-size: $text-xs;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: $color-leather-light;
+  }
+
+  &__text {
+    margin-bottom: 0;
+    font-size: $text-sm;
+    color: $color-chrome;
+  }
+
+  &__meta {
+    margin-bottom: $space-2;
+    font-size: $text-sm;
+    color: $color-cream;
+    font-weight: 600;
+  }
+
+  &__links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+  }
+
+  &__link {
+    font-size: $text-sm;
+    color: $color-cream;
+    text-decoration: none;
+
+    &:hover {
+      color: $color-leather-light;
+      text-decoration: underline;
+    }
+  }
+
+  &__bottom {
+    background-color: rgba(0, 0, 0, 0.22);
+    border-top: 1px solid rgba($color-chrome, 0.15);
+    padding-block: $space-4;
+    font-size: $text-xs;
+  }
+
+  &__bottom-inner {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+
+    @include respond-to(tablet) {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+    }
+  }
+}

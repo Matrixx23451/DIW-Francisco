@@ -1,0 +1,81 @@
+<section class="u-section u-container" aria-labelledby="itinerario-heading">
+  <header class="section-header">
+    <span class="section-header__eyebrow">Programa oficial · Sábado 16 de mayo de 2026</span>
+    <h1 id="itinerario-heading" class="section-header__title">Itinerario y Tramos Cronometrados</h1>
+    <p class="section-header__lead">
+      Cronograma completo de la jornada, controles horarios, sectores de regularidad y perfil
+      altimétrico por los puertos de montaña.
+    </p>
+  </header>
+
+  @if (cargando()) {
+    <p class="alert" role="status">Cargando programa oficial del rally...</p>
+  } @else if (itinerario(); as datos) {
+    <div class="itinerary-summary">
+      <div class="itinerary-summary__item card">
+        <span class="itinerary-summary__label">Sede oficial</span>
+        <strong class="itinerary-summary__value">{{ datos.sede }}</strong>
+      </div>
+      <div class="itinerary-summary__item card">
+        <span class="itinerary-summary__label">Distancia total</span>
+        <strong class="itinerary-summary__value u-mono">{{ datos.distanciaTotalKm }} km</strong>
+      </div>
+      <div class="itinerary-summary__item card">
+        <span class="itinerary-summary__label">Desnivel acumulado</span>
+        <strong class="itinerary-summary__value u-mono">{{ datos.desnivelAcumuladoM }} m+</strong>
+      </div>
+    </div>
+
+    <figure class="route-map card">
+      <img
+        src="images/mapa-ruta-etapas.svg"
+        alt="Perfil altimétrico y mapa gráfico de las etapas del I Rally Classic Motor"
+        width="800"
+        height="340"
+      />
+      <figcaption class="route-map__caption u-mono">
+        Perfil altimétrico oficial · TC-01 Cruz Verde · TC-02 Lozoya · TC-03 Navacerrada
+      </figcaption>
+    </figure>
+
+    <ol class="timeline" aria-label="Cronograma de etapas">
+      @for (tramo of datos.tramos; track tramo.id) {
+        <li class="timeline__item card">
+          <div class="timeline__header">
+            <div class="timeline__badges">
+              <span class="badge badge--green u-mono">{{ tramo.codigo }}</span>
+              <span
+                class="badge"
+                [class.badge--burgundy]="tramo.tipo === 'Regularidad'"
+                [class.badge--leather]="tramo.tipo === 'Neutralización'"
+                [class.badge--chrome]="tramo.tipo === 'Verificación' || tramo.tipo === 'Ceremonia'"
+              >
+                {{ tramo.tipo }}
+              </span>
+            </div>
+            <time class="timeline__time u-mono">{{ tramo.hora }}</time>
+          </div>
+
+          <h2 class="timeline__title">{{ tramo.titulo }}</h2>
+          <p class="timeline__location">{{ tramo.ubicacion }}</p>
+          <p class="timeline__desc">{{ tramo.descripcion }}</p>
+
+          <dl class="timeline__metrics">
+            <div class="timeline__metric">
+              <dt>Distancia parcial</dt>
+              <dd class="u-mono">{{ tramo.distanciaKm }} km</dd>
+            </div>
+            <div class="timeline__metric">
+              <dt>Cota máxima</dt>
+              <dd class="u-mono">{{ tramo.desnivelM }} m</dd>
+            </div>
+            <div class="timeline__metric">
+              <dt>Media impuesta</dt>
+              <dd class="u-mono">{{ tramo.velocidadMedia }}</dd>
+            </div>
+          </dl>
+        </li>
+      }
+    </ol>
+  }
+</section>
