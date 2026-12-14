@@ -9,7 +9,7 @@ Desarrollada con **Angular 21 (Standalone Components)**, **Angular Signals**, **
 ## Enlaces de entrega
 
 - **Repositorio público (GitHub / GitLab):** https://github.com/Matrixx23451/DIW-Francisco
-- **Aplicación desplegada en producción (Vercel / Netlify / GitHub Pages):** `[PENDIENTE_DE_DESPLIEGUE_PRODUCCION]`
+- **Aplicación desplegada en producción (Vercel / Netlify / GitHub Pages):** https://proyecto-angular-psi.vercel.app
 
 ---
 
